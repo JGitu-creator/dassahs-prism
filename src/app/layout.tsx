@@ -27,9 +27,11 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/logo.png", type: "image/png" },
+      { url: "/prism-icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/prism-icon-48.png", sizes: "48x48", type: "image/png" },
     ],
-    apple: "/logo.png",
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
   verification: {
     google: [
@@ -45,8 +47,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/logo.png",
-        width: 800,
-        height: 800,
+        width: 1200,
+        height: 1200,
         alt: "Dassah's Prism Engine",
       },
     ],
