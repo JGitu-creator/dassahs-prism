@@ -4,6 +4,7 @@
     { "path": "/privacy", "title": "Privacy" },
     { "path": "/terms", "title": "Terms" },
     { "path": "/select-provider", "title": "Select Provider" },
+    { "path": "/engine/visual-preview", "title": "Prism Visual Preview" },
     { "path": "/s/:id", "title": "Shared Refraction" }
   ]
 }
