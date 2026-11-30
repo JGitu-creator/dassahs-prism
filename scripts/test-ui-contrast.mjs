@@ -66,7 +66,7 @@ test('ContextAnchor and Ask DJ do not share identical bottom-right coordinates',
   const contextAnchor = await readFile(contextAnchorPath, 'utf8');
 
   const anchorMatch = contextAnchor.match(/fixed\s+(bottom-\S+\s+right-\S+)/);
-  const askDjMatch = page.match(/data && !isZenLocked && \(<div className="fixed\s+(bottom-\S+\s+right-\S+)/);
+  const askDjMatch = page.match(/!isZenLocked && \(<div className="fixed\s+(bottom-\S+\s+right-\S+)/);
 
   assert.ok(anchorMatch, 'ContextAnchor must have fixed bottom-* right-* positioning');
   assert.ok(askDjMatch, 'Ask DJ container must have fixed bottom-* right-* positioning');
@@ -86,6 +86,9 @@ test('src/app/api/health/route.ts exists, exports GET, and contains no secret en
   const route = await readFile(healthRoutePath, 'utf8');
   assert.match(route, /export\s+async\s+function\s+GET\s*\(/, 'Health route must export GET');
   assert.match(route, /service:\s*['"]dassahs-prism['"]/, 'Health route must identify dassahs-prism');
+  assert.match(route, /ok:\s*true/, 'Health route must expose a boolean liveness result');
+  assert.match(route, /timestamp:\s*new\s+Date\(\)\.toISOString\(\)/, 'Health route must expose a current timestamp');
+  assert.doesNotMatch(route, /fourTierEnabled|groqModels|tier3Model|providers|multimodalLane|shadowMode/, 'Health route must not disclose provider, model, or runtime topology');
   assert.doesNotMatch(
     route,
     /GEMINI_API_KEY|OPENROUTER_API_KEY|SUPABASE_SERVICE_ROLE_KEY|LEMON_SQUEEZY|XAI_API_KEY|ROUTER_API_KEY|STRIPE/,

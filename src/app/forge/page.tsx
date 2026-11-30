@@ -570,15 +570,17 @@ export default function PrismForgePage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'ask_dj',
-          mode,
-          message: q,
-          codeContext: rawInput,
-          refractionSummary: result ? `${result.headline} — ${result.tldrSignal}` : undefined,
+          question: q,
+          forgeContext: [
+            rawInput,
+            result ? `${result.headline} — ${result.tldrSignal}` : '',
+          ].filter(Boolean).join('\n\n'),
           history: askDjHistory,
           previousInteractionId: djInteractionId,
         }),
       });
       const payload = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(payload.error || 'Ask DJ is currently unavailable.');
       if (typeof payload.interactionId === 'string' && payload.interactionId) {
         setDjInteractionId(payload.interactionId);
       }
@@ -586,7 +588,7 @@ export default function PrismForgePage() {
         ...prev,
         {
           role: 'ai',
-          text: payload.text || 'Take a breath — nothing is broken beyond fixing. Try pasting one line at a time and we will walk through it together.',
+          text: payload.text || payload.reply || 'Take a breath — nothing is broken beyond fixing. Try pasting one line at a time and we will walk through it together.',
         },
       ]);
     } catch {
