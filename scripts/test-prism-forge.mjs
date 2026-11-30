@@ -103,6 +103,10 @@ test('Prism Forge UI (/forge), API (/api/forge), and Launchpad (/engine) meet br
 
   assert.match(forgeRoute, /refractWithPrismForge/);
   assert.match(forgeRoute, /askDjForgePairProgrammer/);
+  assert.match(forgePage, /question: q/);
+  assert.match(forgePage, /forgeContext:/);
+  assert.match(forgePage, /payload\.text \|\| payload\.reply/);
+  assert.match(forgeRoute, /text: replyResult\.reply/);
   assert.match(forgeRoute, /status:\s*400/);
   assert.match(forgeRoute, /status:\s*413/);
 

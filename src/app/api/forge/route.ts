@@ -59,7 +59,15 @@ export async function POST(req: Request) {
         await recordUsage(reservation, replyResult.usage);
       }
 
-      return respond(replyResult);
+      return respond({
+        text: replyResult.reply,
+        usage: replyResult.usage,
+        ...(replyResult.interactionId ? { interactionId: replyResult.interactionId } : {}),
+        routeMeta: {
+          lane: 'forge_chat',
+          isLocalFallback: replyResult.isLocalFallback,
+        },
+      });
     }
 
     const rawText = typeof body.text === 'string' ? body.text : '';

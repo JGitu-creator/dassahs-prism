@@ -49,6 +49,7 @@ import { PrismFooter } from '@/components/prism/PrismFooter';
 import { PrismSwitcherPopover } from '@/components/prism/PrismSwitcherPopover';
 import { PrismTourOverlay, type TourStep } from '@/components/prism/PrismTourOverlay';
 import { useEngageShortcut } from '@/components/prism/useEngageShortcut';
+import { AskDjDock } from '@/components/prism/AskDjDock';
 import {
   NeuralIdentityDrawer,
   QuickBrainCheckIn,
@@ -1781,6 +1782,12 @@ export default function CanvasPrismPlayPage() {
         )}
       </AnimatePresence>
 
+      <AskDjDock
+        darkMode={darkMode}
+        context={currentCard ? { heading: currentCard.heading, text: currentCard.text, topic: activeTopic.title } : undefined}
+        title="Ask DJ · Prism Play"
+      />
+
       {/* Dedicated Bottom Floating Studio Dock (gives Soundscape, Focus Companion, Brain Dump & Quests their own spacious home) */}
       {!profile.lowBatteryMode && (
         <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[260] w-[calc(100%-1.5rem)] max-w-2xl flex flex-col items-center gap-3 pointer-events-none">
@@ -2223,4 +2230,3 @@ function PrismPlayTagline({ darkMode, reducedMotion }: { darkMode: boolean; redu
     </div>
   );
 }
-
