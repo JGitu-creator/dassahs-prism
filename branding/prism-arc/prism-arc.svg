@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="18" x2="232" y2="238" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111A3A"/>
+      <stop offset="0.58" stop-color="#090E24"/>
+      <stop offset="1" stop-color="#061E24"/>
+    </linearGradient>
+    <linearGradient id="arc" x1="38" y1="34" x2="218" y2="224" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#57D9FF"/>
+      <stop offset="0.38" stop-color="#8B5CF6"/>
+      <stop offset="0.72" stop-color="#F472B6"/>
+      <stop offset="1" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="d" x1="80" y1="66" x2="179" y2="190" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FBFF"/>
+      <stop offset="0.47" stop-color="#BCEBFF"/>
+      <stop offset="1" stop-color="#A7F3D0"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="inner"><rect x="34" y="34" width="188" height="188" rx="54"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="66" fill="url(#bg)"/>
+  <g clip-path="url(#inner)" opacity="0.16">
+    <path d="M-20 190L112 -10M52 266L244 -18M140 276L270 78" stroke="url(#arc)" stroke-width="18"/>
+  </g>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="65" stroke="url(#arc)" stroke-width="3"/>
+  <path d="M60 184C42 166 35 139 42 113C49 86 67 63 93 50C120 36 150 38 176 50C201 62 219 84 224 111" stroke="url(#arc)" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M195 179C181 199 159 213 134 216C106 219 79 209 60 190" stroke="url(#arc)" stroke-width="13" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M80 63H126C160 63 181 83 181 112C181 142 160 162 126 162H113V193H80V63Z" fill="url(#d)"/>
+  <path d="M113 91H126C141 91 149 99 149 112C149 126 141 134 126 134H113V91Z" fill="#101735"/>
+  <path d="M84 67L115 67L82 193H58L84 67Z" fill="#FFFFFF" opacity="0.25"/>
+  <circle cx="196" cy="67" r="7" fill="#57D9FF" filter="url(#glow)"/>
+  <circle cx="58" cy="190" r="6" fill="#34D399" filter="url(#glow)"/>
+</svg>
