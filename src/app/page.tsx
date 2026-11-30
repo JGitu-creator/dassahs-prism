@@ -177,22 +177,20 @@ import { StackedThemeSelector } from '@/components/morphing/StackedThemeSelector
 import { MorphFish, MorphBrain, MorphZap, MorphRocket, MorphSettings } from '@/components/morphing/MorphIcons';
 
 const IchthysIcon = ({ size = 24, className = "" }) => <MorphFish className={className} />;
+const seededUnit = (index: number, salt: number) => Math.abs(Math.sin(index * 12.9898 + salt * 78.233) * 43758.5453) % 1;
 const StarParticles = ({ count, isFinal }: { count: number, isFinal?: boolean }) => {
   const isMobile = useIsMobile();
   const mobileCount = isMobile ? Math.min(count, 20) : count;
 
-  const particlesRef = useRef<any[]>([]);
-  if (particlesRef.current.length === 0) {
-    particlesRef.current = [...Array(100)].map(() => ({
-      initialX: Math.random() * 2000,
-      scale: Math.random() * 0.5 + 0.5,
-      animateX: Math.random() * 2000,
-      offsetX: Math.random() * 100 - 50,
-      duration: Math.random() * 3 + 2,
-      delay: Math.random() * 5
-    }));
-  }
-  const activeParticles = particlesRef.current.slice(0, mobileCount);
+  const particles = useMemo(() => [...Array(100)].map((_, index) => ({
+    initialX: seededUnit(index, 1) * 2000,
+    scale: seededUnit(index, 2) * 0.5 + 0.5,
+    animateX: seededUnit(index, 3) * 2000,
+    offsetX: seededUnit(index, 4) * 100 - 50,
+    duration: seededUnit(index, 5) * 3 + 2,
+    delay: seededUnit(index, 6) * 5,
+  })), []);
+  const activeParticles = particles.slice(0, mobileCount);
   return (
     <div className="fixed inset-0 pointer-events-none z-[401]">
       {activeParticles.map((p, i) => (
@@ -341,7 +339,7 @@ const NeuroMirrorText = ({ text }: { text: string }) => {
   return (
     <div className="flex flex-wrap gap-x-1 overflow-hidden p-4">
       {text.split(' ').map((word, i) => (
-        <motion.span key={i} animate={{ x: [0, Math.random() * 2 - 1, 0], y: [0, Math.random() * 2 - 1, 0], opacity: [1, 0.7, 1], filter: [`blur(0px)`, `blur(${Math.random() > 0.8 ? '2px' : '0px'})`, `blur(0px)`] }} transition={{ duration: 2 + Math.random() * 3, repeat: Infinity, ease: "easeInOut" }} className="inline-block text-lg md:text-xl font-medium text-slate-400 select-none">{word}</motion.span>
+        <motion.span key={i} animate={{ x: [0, seededUnit(i, 7) * 2 - 1, 0], y: [0, seededUnit(i, 8) * 2 - 1, 0], opacity: [1, 0.7, 1], filter: [`blur(0px)`, `blur(${seededUnit(i, 9) > 0.8 ? '2px' : '0px'})`, `blur(0px)`] }} transition={{ duration: 2 + seededUnit(i, 10) * 3, repeat: Infinity, ease: "easeInOut" }} className="inline-block text-lg md:text-xl font-medium text-slate-400 select-none">{word}</motion.span>
       ))}
     </div>
   );
@@ -404,8 +402,8 @@ const GlassShard = ({ color, mousePos, i }: { color: string, mousePos: { x: numb
   <motion.div
     animate={{
       rotate: [0, 360],
-      x: [0, Math.random() * 20 - 10, 0],
-      y: [0, Math.random() * 20 - 10, 0],
+      x: [0, seededUnit(i, 11) * 20 - 10, 0],
+      y: [0, seededUnit(i, 12) * 20 - 10, 0],
     }}
     transition={{ duration: 15 + i * 2, repeat: Infinity, ease: "linear" }}
     style={{
@@ -433,8 +431,8 @@ const NeuralSparks = ({ active }: { active: boolean }) => {
           key={i}
           initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
           animate={{
-            x: (Math.random() - 0.5) * 600,
-            y: (Math.random() - 0.5) * 600,
+            x: (seededUnit(i, 13) - 0.5) * 600,
+            y: (seededUnit(i, 14) - 0.5) * 600,
             opacity: 0,
             scale: 0
           }}
@@ -766,7 +764,7 @@ export default function Home() {
   const [input, setInput] = useState('');
   const noiseNodeRef = useRef<any>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [lastActivity, setLastActivity] = useState(Date.now());
+  const [lastActivity, setLastActivity] = useState(() => Date.now());
   const AUTO_LOGOUT_TIME = 30 * 60 * 1000; // 30 minutes while Prism is visible
   const [linkedUsers, setLinkedUsers] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
@@ -1141,7 +1139,8 @@ export default function Home() {
     "Bandwidth Reclaimed",
     "Focus Restored"
   ];
-  const currentCatchphrase = useMemo(() => CATCHPHRASES[Math.floor(Math.random() * CATCHPHRASES.length)], [rewardType]);
+  const catchphraseSeed = [...rewardType].reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  const currentCatchphrase = CATCHPHRASES[catchphraseSeed % CATCHPHRASES.length];
   // Neural Snapshot - Auto Save
   useEffect(() => {
     if (data && currentChunk >= -1) {

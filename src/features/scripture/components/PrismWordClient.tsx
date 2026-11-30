@@ -406,7 +406,7 @@ export function PrismWordClient({ userEmail, onSignOut }: PrismWordClientProps) 
     if (!clean) return;
     if (commitments.some((c) => c.text.toLowerCase() === clean.toLowerCase())) return;
     const entry: ObedienceCommitment = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      id: globalThis.crypto?.randomUUID?.() ?? `${activeRef}-${commitments.length}`,
       reference: activeRef,
       text: clean,
       done: false,
