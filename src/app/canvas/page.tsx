@@ -331,7 +331,9 @@ export default function CanvasPrismPlayPage() {
   const [challengeSprintActive, setChallengeSprintActive] = useState(false);
   const [sprintCardsDone, setSprintCardsDone] = useState(0);
   const chimesRef = useRef(chimesOn);
-  chimesRef.current = chimesOn;
+  useEffect(() => {
+    chimesRef.current = chimesOn;
+  }, [chimesOn]);
 
   // Modals, Command Center & Bottom Studio Docks
   const [showConnectModal, setShowConnectModal] = useState(false);
@@ -879,9 +881,11 @@ export default function CanvasPrismPlayPage() {
 
   // Keyboard Flow Shortcuts (← / → for cards, R to Refract, B for Bionic)
   const claimWinRef = useRef(handleClaimWin);
-  claimWinRef.current = handleClaimWin;
   const refractRef = useRef(handleRefractCard);
-  refractRef.current = handleRefractCard;
+  useEffect(() => {
+    claimWinRef.current = handleClaimWin;
+    refractRef.current = handleRefractCard;
+  }, [handleClaimWin, handleRefractCard]);
 
   useEffect(() => {
     if (!profile.keyboardFlow || typeof window === 'undefined') return;
