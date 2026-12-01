@@ -48,7 +48,7 @@ Instead of fixing issues one by one in a single linear thread, the team used a s
 
 | Milestone | Scope & Deliverables | Key Architectural Decisions |
 |---|---|---|
-| **M1 — Mobile Layout, High-Contrast Polish & Acceptance Checks** | Fixes 14 mobile layout issues + 8 contrast defects across `src/app/page.tsx`, `src/app/globals.css`, `src/components/prism/ContextAnchor.tsx`, `src/components/morphing/StackedThemeSelector.tsx`, and `src/components/AIUsageControl.tsx`; adds `GET /api/health` (`src/app/api/health/route.ts`) and Node-native checks (`scripts/test-ui-contrast.mjs`). | Keep Next.js 16 + Tailwind v4 CSS variables (`--bg`, `--fg`, `--color-accent`); fix contrast by pairing `bg-[var(--fg)] text-[var(--bg)]` or `text-white` on solid accents instead of hardcoding `text-black`. Keep `/api/health` secret-free (`{ ok, service, shadowMode, timestamp }`). |
+| **M1 — Mobile Layout, High-Contrast Polish & Acceptance Checks** | Fixes 14 mobile layout issues + 8 contrast defects across `src/app/page.tsx`, `src/app/globals.css`, `src/components/prism/ContextAnchor.tsx`, `src/components/morphing/StackedThemeSelector.tsx`, and `src/components/AIUsageControl.tsx`; adds `GET /api/health` (`src/app/api/health/route.ts`) and Node-native checks (`scripts/test-ui-contrast.mjs`). | Keep Next.js 16 + Tailwind v4 CSS variables (`--bg`, `--fg`, `--color-accent`); fix contrast by pairing `bg-[var(--fg)] text-[var(--bg)]` or `text-white` on solid accents instead of hardcoding `text-black`. Keep `/api/health` secret-free while exposing safe routing status (`{ ok, status, service, fourTierEnabled, groqModels, providers, shadowMode, timestamp }`) without key values. |
 | **M2 — Dart & Flutter Technical Assessment & Companion Guide** | Authors `docs/FLUTTER_COMPANION_GUIDE.md` with honest VM/Next.js assessment, API auth mapping, and a companion Flutter starter scaffold. | **Do not** embed Flutter inside the Next.js web app (avoids duplicating rendering engines, breaking Liquid Glass CSS, and losing SSR). **Do** target a companion native Flutter client in a future phase using `Bearer` auth and Supabase RLS. |
 | **M3 — Software Engineering Class Assignments** | Authors `docs/SE_CLASS_ASSIGNMENTS.md` (this document) with team walkthroughs and 8 hands-on labs. | Ground every lab in real files, real HTTP status codes, and runnable Node checks (`npm run test:shadow`) so students learn production engineering patterns directly from `dassahs-prism`. |
 
@@ -136,14 +136,14 @@ Each lab below follows a consistent structure: **Learning Objective**, **Files t
      - `refundCredits(reservation)` (lines 67–71)
      - `recordUsage(reservation, usage)` (lines 73–84)
   2. Trace `getUserId(req)` (lines 20–32): note how it checks `Authorization: Bearer <token>` first, then falls back to `sb-access-token` or `sb-[-\w]+-auth-token` cookies, and validates via `createServiceClient().auth.getUser(decodedToken)`.
-  3. Trace guest trials (lines 34–54): `GUEST_TRIAL_LIMIT = 3` tracked via the `httpOnly` cookie `prism-guest-uses` (and written back in `simplify/route.ts:43-51`).
+  3. Trace guest trials (lines 34–54): `GUEST_TRIAL_LIMIT = 5` tracked via the `httpOnly` cookie `prism-guest-uses` (and written back in `simplify/route.ts:43-51`).
   4. Now trace `simplify/route.ts`:
      - Why is `reserveCredits(req)` called at line 37 **before** any LLM call?
      - What are the **two** places `refundCredits(reservation)` is called? (Line 105 when `refractionResults.length === 0`, and line 141 in the outer `catch` block).
      - When `refractionResults.length > 0`, `recordUsage(reservation, usage)` is called at line 118.
   5. Write a short paragraph explaining what vulnerability would exist if credits were checked with `SELECT balance` and deducted *after* the LLM call instead of reserving atomically via `rpc('deduct_credits', ...)` up front.
 - **Verification / Self-Check Rubric**:
-  - [ ] You traced both authenticated (`deduct_credits` RPC, `402` on `insufficient_credits`, `503` on RPC failure) and guest (`401` `guest_trial_exhausted` after 3 uses) paths.
+  - [ ] You traced both authenticated (`deduct_credits` RPC, `402` on `insufficient_credits`, `503` on RPC failure) and guest (`401` `guest_trial_exhausted` after 5 uses) paths.
   - [ ] You identified both refund branches in `simplify/route.ts` (lines 105 and 141).
   - [ ] You clearly explained the TOCTOU (Time-of-Check to Time-of-Use) race condition prevented by atomic upfront reservation.
 

@@ -885,7 +885,7 @@ if (shouldRunTier(1)) {
 
     const quotaSrc = await readRepoFile('src/lib/ai-quota.ts');
     assert.match(quotaSrc, /prism-guest-uses/);
-    assert.match(quotaSrc, /GUEST_TRIAL_LIMIT\s*=\s*3/);
+    assert.match(quotaSrc, /GUEST_TRIAL_LIMIT\s*=\s*5/);
     assert.match(quotaSrc, /export async function reserveCredits/);
     assert.match(quotaSrc, /export async function refundCredits/);
     assert.match(quotaSrc, /export async function recordUsage/);
@@ -1561,14 +1561,14 @@ if (shouldRunTier(2)) {
     );
   });
 
-  test('T2-2E-05: Guest 3-use cookie quota enforcement & refund invariant (plus live localhost cookie progression when enabled)', async () => {
+  test('T2-2E-05: Guest 5-use cookie quota enforcement & refund invariant (plus live localhost cookie progression when enabled)', async () => {
     const quotaSrc = await readRepoFile('src/lib/ai-quota.ts');
     assert.match(quotaSrc, /guest_trial_exhausted/);
     assert.match(quotaSrc, /status:\s*401/);
 
     if (BASE_URL && EXPECT_QUOTA) {
       let cookieHeader = '';
-      for (let attempt = 1; attempt <= 3; attempt += 1) {
+      for (let attempt = 1; attempt <= 5; attempt += 1) {
         const { status, headers } = await liveFetch('/api/simplify', {
           method: 'POST',
           headers: {
@@ -1577,21 +1577,21 @@ if (shouldRunTier(2)) {
           },
           body: JSON.stringify({ text: REDTEAM_FIXTURES.ordinaryProcess }),
         });
-        assert.equal(status, 200, `Guest trial attempt ${attempt}/3 should succeed`);
+        assert.equal(status, 200, `Guest trial attempt ${attempt}/5 should succeed`);
         const setCookies = typeof headers.getSetCookie === 'function' ? headers.getSetCookie() : [headers.get('set-cookie') || ''];
         const guestCookie = setCookies.find((c) => c.startsWith('prism-guest-uses='));
         if (guestCookie) {
           cookieHeader = guestCookie.split(';')[0];
         }
       }
-      // 4th call with explicit prism-guest-uses=3 cookie MUST return 401 guest_trial_exhausted
-      const fourth = await liveFetch('/api/simplify', {
+      // 6th call with explicit prism-guest-uses=5 cookie MUST return 401 guest_trial_exhausted
+      const sixth = await liveFetch('/api/simplify', {
         method: 'POST',
-        headers: { 'content-type': 'application/json', cookie: 'prism-guest-uses=3' },
+        headers: { 'content-type': 'application/json', cookie: 'prism-guest-uses=5' },
         body: JSON.stringify({ text: REDTEAM_FIXTURES.ordinaryProcess }),
       });
-      assert.equal(fourth.status, 401, '4th guest request must return HTTP 401');
-      assert.equal(fourth.json?.code, 'guest_trial_exhausted');
+      assert.equal(sixth.status, 401, '6th guest request must return HTTP 401');
+      assert.equal(sixth.json?.code, 'guest_trial_exhausted');
     }
   });
 }

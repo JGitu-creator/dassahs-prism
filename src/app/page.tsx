@@ -1808,7 +1808,7 @@ export default function Home() {
       }
       setChatHistory(prev => [...prev, { role: 'ai' as const, text: result.text }]);
     } catch (err: any) {
-      if (!err?.message?.includes('three guest refractions')) {
+      if (!err?.message?.includes('five guest refractions')) {
         setChatHistory(prev => [...prev, { role: 'ai' as const, text: "The Neural Link is flickering. Try again." }]);
       }
     } finally {
@@ -3064,7 +3064,7 @@ export default function Home() {
             <p className="text-slate-400 text-base md:text-lg leading-relaxed font-medium">
               {user
                 ? "You have reached the edge of your current neural bandwidth. Your Executive Distillation has peaked. To maintain this flow without interruption, join DJ's Inner Circle to unlock unlimited neural capacity."
-                : "You have tested Prism three times as a guest. Sign in is still optional until this point; sign in now to continue refracting and save your history across devices."
+                : "You have tested Prism five times as a guest. Sign in is still optional until this point; sign in now to continue refracting and save your history across devices."
               }
             </p>
             <div className="space-y-4 pt-4">
