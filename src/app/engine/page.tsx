@@ -328,7 +328,7 @@ export default function PrismEnginePortalPage() {
       <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
         <div className="flex items-center gap-3">
           <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl border border-white/40 bg-white shadow-[0_0_24px_rgba(120,170,255,0.28)]">
-            <img src="/prism-icon-transparent-128.png" alt="" className="h-full w-full object-contain p-1" />
+            <img src="/prism-icon-128.png" alt="" className="h-full w-full rounded-[inherit] object-cover" />
           </span>
           <div>
             <p className="text-sm font-black tracking-tight">Dassah&apos;s Prism Engine</p>

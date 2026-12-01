@@ -44,7 +44,7 @@ export default function PrismVisualPreviewPage() {
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/25 bg-[#10172c] shadow-[0_0_32px_var(--glow)]"><img src="/prism-icon-transparent-128.png" alt="Dassah's Prism Engine" className="h-full w-full object-contain p-1" /></span>
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/70 bg-white shadow-[0_0_32px_var(--glow)]"><img src="/prism-icon-128.png" alt="Dassah's Prism Engine" className="h-full w-full rounded-[inherit] object-cover" /></span>
             <div>
               <p className="text-sm font-black tracking-tight">Dassah&apos;s Prism Engine</p>
               <p className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 12c4-8 14-8 19 0l3 3M2 12c4 8 14 8 19 0l3-3" /></svg>Powered by Grace</p>
@@ -78,7 +78,7 @@ export default function PrismVisualPreviewPage() {
             <div className="relative flex h-full min-h-[330px] flex-col items-center justify-center text-center">
               <div className="relative">
                 {!reducedMotion && <div className="absolute -inset-16 rounded-full blur-3xl transition-colors duration-700" style={{ background: `radial-gradient(circle, ${theme.glow}, transparent 68%)` }} />}
-                <span className="relative flex h-56 w-56 items-center justify-center rounded-[3.4rem] border border-white/20 bg-[#10172c] shadow-[0_0_70px_var(--glow)] transition-transform duration-700 hover:scale-[1.03] sm:h-64 sm:w-64"><img src="/prism-icon-transparent-512.png" alt="Liquid-glass Dassah's Prism Engine mark" className="h-full w-full object-contain p-2" /></span>
+                <span className="relative flex h-56 w-56 items-center justify-center rounded-[3.4rem] border border-white/70 bg-white shadow-[0_0_70px_var(--glow)] transition-transform duration-700 hover:scale-[1.03] sm:h-64 sm:w-64"><img src="/icon-512.png" alt="Liquid-glass Dassah's Prism Engine mark" className="h-full w-full rounded-[inherit] object-cover" /></span>
               </div>
               <p className="mt-6 text-xl font-black" style={{ color: 'var(--accent)' }}>{theme.name}</p>
               <p className="mt-1 text-sm text-slate-400">{theme.role}</p>
