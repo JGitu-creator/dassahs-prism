@@ -134,8 +134,8 @@ const injectPrismAlert = (wordCount, ctx) => {
   const alertDiv = document.createElement("div");
   alertDiv.id = "dassahs-prism-alert";
   alertDiv.innerHTML = `
-    <div class="prism-alert-icon" style="background:${bg}">DP</div>
-    <div class="prism-alert-tooltip">Open in ${ctx.label} (${wordCount} words)</div>
+    <div class="prism-alert-icon" style="background:${bg}"><img src="${chrome.runtime.getURL("logo-48.png")}" alt="" /></div>
+    <div class="prism-alert-tooltip">Open in ${ctx.label} · Powered by Grace (${wordCount} words)</div>
   `;
 
   const style = document.createElement("style");
@@ -149,6 +149,7 @@ const injectPrismAlert = (wordCount, ctx) => {
       font-style: italic; font-size: 16px; display: flex; align-items: center; justify-content: center;
       box-shadow: 0 10px 28px rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.25); transition: transform 0.2s;
     }
+    .prism-alert-icon img { width: 100%; height: 100%; display: block; border-radius: inherit; object-fit: cover; }
     .prism-alert-tooltip {
       position: absolute; right: 58px; background: rgba(15,23,42,0.92); color: white;
       padding: 8px 14px; border-radius: 12px; font-size: 12px; font-weight: 700; white-space: nowrap;

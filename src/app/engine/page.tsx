@@ -327,35 +327,17 @@ export default function PrismEnginePortalPage() {
       {/* Top Navigation */}
       <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-cyan-400/40 bg-[#070d1f] shadow-[0_0_24px_rgba(34,211,238,0.25)]">
-            <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="dpe-monogram-grad" x1="16" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#38BDF8" />
-                  <stop offset="55%" stopColor="#22D3EE" />
-                  <stop offset="100%" stopColor="#10B981" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M18 14H33C43.5 14 50 21.2 50 32C50 42.8 43.5 50 33 50H18V14Z"
-                fill="rgba(56,189,248,0.18)"
-                stroke="url(#dpe-monogram-grad)"
-                strokeWidth="4"
-                strokeLinejoin="round"
-              />
-              <path
-                d="M26 22H32.5C38.6 22 42 26 42 32C42 38 38.6 42 32.5 42H26V22Z"
-                fill="#070D1F"
-                stroke="#38BDF8"
-                strokeOpacity="0.75"
-                strokeWidth="2"
-                strokeLinejoin="round"
-              />
-            </svg>
+          <span className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl border border-white/40 bg-white shadow-[0_0_24px_rgba(120,170,255,0.28)]">
+            <img src="/prism-icon-128.png" alt="" className="h-full w-full rounded-[inherit] object-cover" />
           </span>
           <div>
             <p className="text-sm font-black tracking-tight">Dassah&apos;s Prism Engine</p>
-            <p className={`text-[11px] font-semibold ${muted}`}>Powered by The Prism Engine ∞</p>
+            <p className={`flex items-center gap-1.5 text-[11px] font-semibold ${muted}`}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M2 12c4-8 14-8 19 0l3 3M2 12c4 8 14 8 19 0l3-3" />
+              </svg>
+              Powered by Grace
+            </p>
           </div>
         </div>
 
