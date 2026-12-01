@@ -136,14 +136,14 @@ Each lab below follows a consistent structure: **Learning Objective**, **Files t
      - `refundCredits(reservation)` (lines 67–71)
      - `recordUsage(reservation, usage)` (lines 73–84)
   2. Trace `getUserId(req)` (lines 20–32): note how it checks `Authorization: Bearer <token>` first, then falls back to `sb-access-token` or `sb-[-\w]+-auth-token` cookies, and validates via `createServiceClient().auth.getUser(decodedToken)`.
-  3. Trace guest trials (lines 34–54): `GUEST_TRIAL_LIMIT = 3` tracked via the `httpOnly` cookie `prism-guest-uses` (and written back in `simplify/route.ts:43-51`).
+  3. Trace guest trials (lines 34–54): `GUEST_TRIAL_LIMIT = 5` tracked via the `httpOnly` cookie `prism-guest-uses` (and written back in `simplify/route.ts:43-51`).
   4. Now trace `simplify/route.ts`:
      - Why is `reserveCredits(req)` called at line 37 **before** any LLM call?
      - What are the **two** places `refundCredits(reservation)` is called? (Line 105 when `refractionResults.length === 0`, and line 141 in the outer `catch` block).
      - When `refractionResults.length > 0`, `recordUsage(reservation, usage)` is called at line 118.
   5. Write a short paragraph explaining what vulnerability would exist if credits were checked with `SELECT balance` and deducted *after* the LLM call instead of reserving atomically via `rpc('deduct_credits', ...)` up front.
 - **Verification / Self-Check Rubric**:
-  - [ ] You traced both authenticated (`deduct_credits` RPC, `402` on `insufficient_credits`, `503` on RPC failure) and guest (`401` `guest_trial_exhausted` after 3 uses) paths.
+  - [ ] You traced both authenticated (`deduct_credits` RPC, `402` on `insufficient_credits`, `503` on RPC failure) and guest (`401` `guest_trial_exhausted` after 5 uses) paths.
   - [ ] You identified both refund branches in `simplify/route.ts` (lines 105 and 141).
   - [ ] You clearly explained the TOCTOU (Time-of-Check to Time-of-Use) race condition prevented by atomic upfront reservation.
 

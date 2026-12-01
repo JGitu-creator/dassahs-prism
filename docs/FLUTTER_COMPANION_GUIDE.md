@@ -84,7 +84,7 @@ const bearer = authHeader?.match(/^Bearer\s+(.+)$/i)?.[1];
 const token = bearer || req.cookies.get('sb-access-token')?.value;
 ```
 
-- **Guest Trials on Mobile:** `src/lib/ai-quota.ts:34-54` tracks guest trials (`GUEST_TRIAL_LIMIT = 3`) via the `httpOnly` cookie `prism-guest-uses`. Native mobile apps should either require Supabase sign-in or persist cookies using a `dio_cookie_manager` jar if anonymous trials are desired.
+- **Guest Trials on Mobile:** `src/lib/ai-quota.ts:34-54` tracks five guest trials (`GUEST_TRIAL_LIMIT = 5`) via the `httpOnly` cookie `prism-guest-uses`. Native mobile apps should either require Supabase sign-in or persist cookies using a `dio_cookie_manager` jar if anonymous trials are desired.
 
 ---
 

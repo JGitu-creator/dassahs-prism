@@ -15,7 +15,7 @@ export type QuotaResult =
 const isEnabled = () => process.env.PRISM_ENFORCE_USER_CREDITS === 'true';
 const isPaidCreditsEnforced = () => process.env.PRISM_ENFORCE_PAID_CREDITS === 'true';
 const requestCost = () => Math.max(1, Number.parseInt(process.env.PRISM_CREDITS_PER_REQUEST ?? '10', 10) || 10);
-const GUEST_TRIAL_LIMIT = 3;
+const GUEST_TRIAL_LIMIT = 5;
 const GUEST_TRIAL_COOKIE = 'prism-guest-uses';
 
 async function getUserId(req: Request): Promise<string | null> {
@@ -48,7 +48,7 @@ export async function reserveCredits(req: Request): Promise<QuotaResult> {
         ok: false,
         status: 401,
         code: 'guest_trial_exhausted',
-        error: 'Your three guest refractions are complete. Sign in to continue using Prism and save your history.',
+        error: 'Your five guest refractions are complete. Sign in to continue using Prism and save your history.',
       };
     }
     return { ok: true, reservation: { enabled: false, amount: 0, guestUses: guestUses + 1 } };
