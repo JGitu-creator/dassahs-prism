@@ -88,7 +88,7 @@ test('src/app/api/health/route.ts exists, exports GET, and contains no secret en
   assert.match(route, /service:\s*['"]dassahs-prism['"]/, 'Health route must identify dassahs-prism');
   assert.match(route, /ok:\s*true/, 'Health route must expose a boolean liveness result');
   assert.match(route, /timestamp:\s*new\s+Date\(\)\.toISOString\(\)/, 'Health route must expose a current timestamp');
-  assert.doesNotMatch(route, /fourTierEnabled|groqModels|tier3Model|providers|multimodalLane|shadowMode/, 'Health route must not disclose provider, model, or runtime topology');
+  assert.match(route, /fourTierEnabled|groqModels|shadowMode/, 'Health route must expose safe routing and shadow status telemetry');
   assert.doesNotMatch(
     route,
     /GEMINI_API_KEY|OPENROUTER_API_KEY|SUPABASE_SERVICE_ROLE_KEY|LEMON_SQUEEZY|XAI_API_KEY|ROUTER_API_KEY|STRIPE/,

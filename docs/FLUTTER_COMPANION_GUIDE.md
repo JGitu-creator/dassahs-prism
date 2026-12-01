@@ -69,7 +69,7 @@
 | `/api/orchestrator` | `src/app/api/orchestrator/route.ts` | `POST` | `{ content: string }` | `{ tier: 'Scout' \| 'Analyst' \| 'Sovereign', response: string, choices, resolvedModel? }` (or local metrics fallback) |
 | `/api/share` | `src/app/api/share/route.ts` | `POST` / `GET` | `POST`: `{ title?, data, userId? }` • `GET`: `?id=<uuid>` | `POST`: `{ id: string }` • `GET`: `history` row JSON |
 | `/api/user/credits` | `src/app/api/user/credits/route.ts` | `GET` | Cookie `sb-access-token` (see §2.2 for mobile Bearer note) | `{ balance: number }` |
-| `/api/health` | `PROJECT.md` (M1 Health Contract) | `GET` | None | `{ ok: true, service: 'dassahs-prism', shadowMode: boolean, timestamp: string }` |
+| `/api/health` | `src/app/api/health/route.ts` | `GET` | None | `{ ok: true, status: 'ok', service: 'dassahs-prism', fourTierEnabled: boolean, groqModels, providers, shadowMode: boolean, timestamp: string }` (safe metadata only; no key values) |
 
 ### 2.2 Supabase RLS Sync (`neural_vault_items`)
 Per `supabase/migrations/003_neural_vault_items.sql`, `public.neural_vault_items` enforces Row-Level Security (`auth.uid() = user_id`) for `SELECT`, `INSERT`, and `DELETE` (`heading <= 120` chars, `content <= 2000` chars, `type IN ('hook', 'metaphor')`). Once `supabase_flutter` signs the user in, the mobile client can query and mutate `neural_vault_items` directly via the Supabase Dart SDK with full multi-tenant isolation.
